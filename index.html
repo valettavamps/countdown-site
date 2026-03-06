@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>It's Coming!</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+            font-family: 'Arial Black', sans-serif;
+            color: white;
+            text-align: center;
+            padding: 20px;
+        }
+        .caption {
+            font-size: clamp(2rem, 8vw, 5rem);
+            margin-bottom: 40px;
+            text-shadow: 0 0 20px #ff00de, 0 0 40px #ff00de;
+            animation: pulse 2s ease-in-out infinite;
+        }
+        .countdown {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        .time-unit {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 30px 20px;
+            min-width: 120px;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+        }
+        .number {
+            font-size: clamp(2.5rem, 10vw, 5rem);
+            display: block;
+            text-shadow: 0 0 15px #00f2ff;
+        }
+        .label {
+            font-size: clamp(0.8rem, 3vw, 1.2rem);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            opacity: 0.8;
+            margin-top: 10px;
+        }
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+    </style>
+</head>
+<body>
+    <div class="caption">It's Coming!</div>
+    <div class="countdown">
+        <div class="time-unit">
+            <span class="number" id="days">00</span>
+            <div class="label">Days</div>
+        </div>
+        <div class="time-unit">
+            <span class="number" id="hours">00</span>
+            <div class="label">Hours</div>
+        </div>
+        <div class="time-unit">
+            <span class="number" id="minutes">00</span>
+            <div class="label">Minutes</div>
+        </div>
+        <div class="time-unit">
+            <span class="number" id="seconds">00</span>
+            <div class="label">Seconds</div>
+        </div>
+    </div>
+
+    <script>
+        const targetDate = new Date('March 8, 2026 00:00:00 UTC').getTime();
+
+        function updateCountdown() {
+            const now = new Date().getTime();
+            const distance = targetDate - now;
+
+            if (distance < 0) {
+                document.querySelector('.caption').textContent = "IT'S HERE!";
+                document.querySelector('.countdown').innerHTML = '<div class="number" style="font-size: 3rem;">🎉</div>';
+                return;
+            }
+
+            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+            document.getElementById('days').textContent = String(days).padStart(2, '0');
+            document.getElementById('hours').textContent = String(hours).padStart(2, '0');
+            document.getElementById('minutes').textContent = String(minutes).padStart(2, '0');
+            document.getElementById('seconds').textContent = String(seconds).padStart(2, '0');
+        }
+
+        updateCountdown();
+        setInterval(updateCountdown, 1000);
+    </script>
+</body>
+</html>
