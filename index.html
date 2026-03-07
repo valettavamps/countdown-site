@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>It's Coming!</title>
+    <title>Philly Sports Daily</title>
     <style>
         * {
             margin: 0;
@@ -11,102 +11,145 @@
             box-sizing: border-box;
         }
         body {
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
-            font-family: 'Arial Black', sans-serif;
-            color: white;
-            text-align: center;
+            max-width: 800px;
+            margin: 0 auto;
             padding: 20px;
+            background: #f5f5f5;
+            font-family: Georgia, serif;
+            line-height: 1.6;
+            color: #333;
         }
-        .caption {
-            font-size: clamp(2rem, 8vw, 5rem);
-            margin-bottom: 40px;
-            text-shadow: 0 0 20px #ff00de, 0 0 40px #ff00de;
-            animation: pulse 2s ease-in-out infinite;
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid #da291c;
         }
-        .countdown {
-            display: flex;
-            gap: 20px;
-            flex-wrap: wrap;
-            justify-content: center;
+        h1 {
+            font-size: 2.5rem;
+            color: #da291c;
+            margin-bottom: 5px;
         }
-        .time-unit {
-            background: rgba(255, 255, 255, 0.1);
-            backdrop-filter: blur(10px);
-            border-radius: 20px;
-            padding: 30px 20px;
-            min-width: 120px;
-            border: 2px solid rgba(255, 255, 255, 0.2);
+        .date {
+            color: #666;
+            font-style: italic;
         }
-        .number {
-            font-size: clamp(2.5rem, 10vw, 5rem);
-            display: block;
-            text-shadow: 0 0 15px #00f2ff;
+        h2 {
+            color: #003087;
+            margin-top: 30px;
+            margin-bottom: 15px;
+            padding-bottom: 5px;
+            border-bottom: 1px solid #ccc;
         }
-        .label {
-            font-size: clamp(0.8rem, 3vw, 1.2rem);
-            text-transform: uppercase;
-            letter-spacing: 2px;
-            opacity: 0.8;
-            margin-top: 10px;
+        h3 {
+            color: #333;
+            margin-top: 20px;
+            margin-bottom: 8px;
         }
-        @keyframes pulse {
-            0%, 100% { transform: scale(1); }
-            50% { transform: scale(1.05); }
+        p {
+            margin-bottom: 15px;
+        }
+        ul {
+            margin-left: 20px;
+            margin-bottom: 15px;
+        }
+        li {
+            margin-bottom: 8px;
+        }
+        .flyers-section {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+            border-left: 5px solid #f74939;
+        }
+        .phillies-section {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+            border-left: 5px solid #da291c;
+        }
+        .source {
+            font-size: 0.85rem;
+            color: #666;
+            font-style: italic;
+        }
+        footer {
+            text-align: center;
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid #ccc;
+            color: #666;
         }
     </style>
 </head>
 <body>
-    <div class="caption">It's Coming!</div>
-    <div class="countdown">
-        <div class="time-unit">
-            <span class="number" id="days">00</span>
-            <div class="label">Days</div>
-        </div>
-        <div class="time-unit">
-            <span class="number" id="hours">00</span>
-            <div class="label">Hours</div>
-        </div>
-        <div class="time-unit">
-            <span class="number" id="minutes">00</span>
-            <div class="label">Minutes</div>
-        </div>
-        <div class="time-unit">
-            <span class="number" id="seconds">00</span>
-            <div class="label">Seconds</div>
-        </div>
+    <header>
+        <h1>Philly Sports Daily</h1>
+        <p class="date">Saturday, March 7, 2026</p>
+    </header>
+
+    <div class="flyers-section">
+        <h2>Philadelphia Flyers</h2>
+        
+        <h3>Trade Deadline Recap</h3>
+        <p>GM Danny Brière made a pair of moves at the NHL trade deadline, acquiring defenseman David Jiříček from Minnesota in exchange for Bobby Brink. The 6-foot-4, 204-pound Jiříček, a 22-year-old defenseman, was the 6th overall pick in 2022 and has yet to hit his potential in the NHL.</p>
+        
+        <p>Brière chose to hold onto Rasmus Ristolainen despite other defensemen going for higher prices around the league. This decision was noted as "curious" given the market.</p>
+        
+        <p>The Flyers also flipped tough guy Nic Deslauriers to Carolina for a conditional draft pick.</p>
+        
+        <h3>Recent Performance</h3>
+        <p>The Flyers suffered a 3-0 shutout loss to the Utah Mammoth at home with the trade deadline looming. It was the third time this season the Flyers have been shut out. Head coach commented: "We were soft."</p>
+        
+        <p>However, the team has been heating up since the Olympics, winning three straight including a victory in Toronto without Travis Konecny.</p>
+        
+        <h3>Around the Rink</h3>
+        <ul>
+            <li>Flyers Charities and Michael's Way unveiled a newly renovated home for 19-year-old Ethan Ruiz, a Northeast Philly teen battling leukemia - the 10th recipient of the Building Hope for Kids grant initiative.</li>
+            <li>Owen Tippett's fashion sense has been turning heads around the NHL.</li>
+            <li>Playoff odds sit at 11% with 22 games remaining in the season.</li>
+        </ul>
+        
+        <p class="source">Source: Philadelphia Inquirer</p>
     </div>
 
-    <script>
-        const targetDate = new Date('March 8, 2026 00:00:00 UTC').getTime();
+    <div class="phillies-section">
+        <h2>Philadelphia Phillies</h2>
+        
+        <h3>Spring Training Updates</h3>
+        
+        <h3>Jesús Luzardo Impresses</h3>
+        <p>New Phillie Jesús Luzardo showed off his velocity in a five-strikeout start against the Red Sox, hitting 98 and 97 mph on his four-seam fastball and sinker during three scoreless innings.</p>
+        
+        <h3>Andrew Painter Update</h3>
+        <p>Top prospect Andrew Painter is moving better than ever after a leaner offseason. One reason? "Fewer trips to the Dairy Queen," according to reports. He's pushing for a spot in the starting rotation.</p>
+        
+        <h3>Johan Rojas Situation</h3>
+        <p>Outfielder Johan Rojas is back in the lineup amid reports he faces an 80-game suspension for a failed drug test. The Phillies have not been contacted about the matter. Rojas is reportedly appealing the suspension.</p>
+        
+        <p>If the suspension holds, it would be a significant blow to the team's center field situation. The Phillies are reportedly exploring options.</p>
+        
+        <h3>Roster News</h3>
+        <ul>
+            <li>Veterans are advising Jean Cabrera to bulk up for the catching position.</li>
+            <li>Garrett Stubbs is getting some infield and outfield work - Rob Thomson won't rule out carrying three catchers.</li>
+            <li>Brandon Marsh is helping rookie Justin Crawford prepare for the big leagues, even gifting him suit jackets for road games.</li>
+            <li>Kyle Schwarber isn't resting on his laurels heading into 2026 - working hard this spring.</li>
+            <li>Brad Keller is excited to join the Phillies' bullpen.</li>
+        </ul>
+        
+        <h3>Around the Diamond</h3>
+        <p>Philly's Scott Bandura was teammates for a day with Bryce Harper and Kyle Schwarber at the World Baseball Classic - calling it "surreal."</p>
+        
+        <p>A woman hit in the face by a foul ball at the Little League Classic field is now suing MLB, Williamsport, and the Crosscutters.</p>
+        
+        <p class="source">Source: Philadelphia Inquirer</p>
+    </div>
 
-        function updateCountdown() {
-            const now = new Date().getTime();
-            const distance = targetDate - now;
-
-            if (distance < 0) {
-                document.querySelector('.caption').textContent = "IT'S HERE!";
-                document.querySelector('.countdown').innerHTML = '<div class="number" style="font-size: 3rem;">🎉</div>';
-                return;
-            }
-
-            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
-            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
-            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
-            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
-
-            document.getElementById('days').textContent = String(days).padStart(2, '0');
-            document.getElementById('hours').textContent = String(hours).padStart(2, '0');
-            document.getElementById('minutes').textContent = String(minutes).padStart(2, '0');
-            document.getElementById('seconds').textContent = String(seconds).padStart(2, '0');
-        }
-
-        updateCountdown();
-        setInterval(updateCountdown, 1000);
-    </script>
+    <footer>
+        <p>Philly Sports Daily - Your daily dose of Flyers and Phillies news</p>
+    </footer>
 </body>
 </html>
